@@ -2,43 +2,380 @@
  "statut": "À INTÉGRER PLUS TARD dans l'outil (catalogue Ψ par projet, règles de conception). Non utilisé par le code pour l'instant.",
  "source": "notes de mission + écrans Pléiades des projets réalisés (photos du 30/11/2026). Projets anonymisés.",
  "regles": {
-  "mur": ["laine de verre en ITE : protégée par un bardage obligatoire", "ITE sous enduit : PSE systématique (condensation, climat extérieur)",
-          "R mur : RT2012 3,9-4 ; RE2020 5-6 ; jusqu'à 7 selon contraintes architecturales",
-          "≈ 16 cm d'isolant en ITI comme en ITE ; mur total 40-45 cm (surface constructible)"],
-  "plancher_bas": ["≈ 17 cm d'isolant au total, plancher ≈ 37 cm", "ce qui manque sur une paroi se compense ailleurs"],
-  "toiture": ["laine de verre TH32 en deux couches", "TMS / PU interdit en toiture", "ardoise ou tuile 0,5 cm", "kraft alu inutile", "≈ 40 cm d'isolant"],
-  "plancher_intermediaire": ["entre deux volumes chauffés : pas d'isolant"],
-  "menuiseries": {"Uw_vise": 1.2, "Uw_max": 1.4, "Uw_min": 0.8, "Sw_min": 0.2, "TL_min": 0.6, "compromis": {"Sw": 0.4, "TL": 0.6}},
-  "systemes": ["PAC double service la plus courante ; « taille 8 » = 8 kW ; Atlantic Alféa 5 ou 6 kW", "ventilation simple flux hygro B"]
+  "mur": [
+   "laine de verre en ITE : protégée par un bardage obligatoire",
+   "ITE sous enduit : PSE systématique (condensation, climat extérieur)",
+   "R mur : RT2012 3,9-4 ; RE2020 5-6 ; jusqu'à 7 selon contraintes architecturales",
+   "≈ 16 cm d'isolant en ITI comme en ITE ; mur total 40-45 cm (surface constructible)"
+  ],
+  "plancher_bas": [
+   "≈ 17 cm d'isolant au total, plancher ≈ 37 cm",
+   "ce qui manque sur une paroi se compense ailleurs"
+  ],
+  "toiture": [
+   "laine de verre TH32 en deux couches",
+   "TMS / PU interdit en toiture",
+   "ardoise ou tuile 0,5 cm",
+   "kraft alu inutile",
+   "≈ 40 cm d'isolant"
+  ],
+  "plancher_intermediaire": [
+   "entre deux volumes chauffés : pas d'isolant"
+  ],
+  "menuiseries": {
+   "Uw_vise": 1.2,
+   "Uw_max": 1.4,
+   "Uw_min": 0.8,
+   "Sw_min": 0.2,
+   "TL_min": 0.6,
+   "compromis": {
+    "Sw": 0.4,
+    "TL": 0.6
+   }
+  },
+  "systemes": [
+   "PAC double service la plus courante ; « taille 8 » = 8 kW ; Atlantic Alféa 5 ou 6 kW",
+   "ventilation simple flux hygro B"
+  ]
  },
  "ponts_thermiques": [
-  {"projet": "MI Isère H1c ITI", "isolation": "ITI", "liaison": "plancher_bas", "ref": "ITI 1.1.16 soubassement et mur tout matériau", "conditions": "dallage isolé en sous-face, -20<=z<20, Ri>=1,4", "psi": 0.23},
-  {"projet": "MI Isère H1c ITI", "isolation": "ITI", "liaison": "plancher_haut_facade", "ref": "ITI 3.1.10", "conditions": "15<=em<=20, 20<=ep<=25, Ri toit>=3,2, Ri mur>=2", "psi": 0.04},
-  {"projet": "MI Isère H1c ITI", "isolation": "ITI", "liaison": "plancher_haut_pignon", "ref": "ITI 3.1.12", "conditions": "idem", "psi": 0.07},
-  {"projet": "MI Isère H1c ITI", "isolation": "ITI", "liaison": "angle_sortant", "ref": "ITI 4.1.1", "conditions": "Ri>=2", "psi": 0.02},
-  {"projet": "MI Isère H1c ITI", "isolation": "ITI", "liaison": "angle_rentrant", "ref": "ITI 4.2.2", "conditions": "1,5<Ri<3,5, em 15-30", "psi": 0.12},
-  {"projet": "MI Isère H1c ITI", "isolation": "ITI", "liaison": "appui", "ref": "ITI 5.1.1 appui déporté, compl. isol. ei=2 cm", "psi": 0.13},
-  {"projet": "MI Isère H1c ITI", "isolation": "ITI", "liaison": "linteau", "ref": "ITI 5.2.1", "psi": 0.0},
-  {"projet": "MI Isère H1c ITI", "isolation": "ITI", "liaison": "tableau", "ref": "ITI 5.3.1", "psi": 0.0},
-  {"projet": "MI Isère H1c ITI", "isolation": "ITI", "liaison": "seuil", "ref": "DC 3.2 terre-plein sans remontée d'isolant", "psi": 0.16},
-  {"projet": "MI Isère B ITI", "isolation": "ITI", "liaison": "plancher_bas", "ref": "ITI 1.1.03", "conditions": "isolé sous chape, z<-70, 1,4<=Rsc<2", "psi": 0.08},
-  {"projet": "MI Isère B ITI", "isolation": "ITI", "liaison": "plancher_intermediaire", "ref": "ITI 2.1.14bis entrevous PS + planelle", "conditions": "20<=em<=25, Rp=0,07, ep 15", "psi": 0.35},
-  {"projet": "MI Isère B ITI", "isolation": "ITR", "liaison": "plancher_haut", "ref": "ITR 3.1.04 entrevous + isolant en about", "conditions": "25<=em<30, ep 20", "psi": 0.30},
-  {"projet": "MI Isère B ITI", "isolation": "ITI", "liaison": "angle_sortant", "ref": "ITI 4.1.1", "psi": 0.02},
-  {"projet": "MI Isère B ITI", "isolation": "ITI", "liaison": "angle_rentrant", "ref": "ITI 4.2.2", "psi": 0.12},
-  {"projet": "Domène A180", "isolation": "ITI", "liaison": "plancher_bas", "psi": 0.08},
-  {"projet": "Domène A180", "isolation": "ITI", "liaison": "plancher_leger", "psi": 0.14},
-  {"projet": "Domène A180", "isolation": "ITI", "liaison": "appui", "psi": -0.11},
-  {"projet": "Domène A180", "isolation": "ITI", "liaison": "angle_rentrant", "psi": 0.08},
-  {"projet": "Domène A180", "isolation": "ITI", "liaison": "refend", "psi": 0.12},
-  {"projet": "MI IdF ITE", "isolation": "ITE", "liaison": "plancher_bas", "psi": 0.31},
-  {"projet": "MI IdF ITE", "isolation": "ITE", "liaison": "plancher_intermediaire", "psi": 0.09},
-  {"projet": "MI IdF ITE", "isolation": "ITE", "liaison": "plancher_haut", "psi": 0.05},
-  {"projet": "MI IdF ITE", "isolation": "ITE", "liaison": "angle_sortant", "psi": 0.15},
-  {"projet": "MI IdF ITE", "isolation": "ITE", "liaison": "angle_rentrant", "psi": 0.03},
-  {"projet": "MI IdF ITE", "isolation": "ITE", "liaison": "refend", "psi": 0.04},
-  {"projet": "MI ITI C", "isolation": "ITI", "liaison": "appui", "psi": 0.07},
-  {"projet": "MI ITI C", "isolation": "ITI", "liaison": "linteau", "psi": 0.0},
-  {"projet": "MI ITI C", "isolation": "ITI", "liaison": "tableau", "psi": 0.0}
+  {
+   "projet": "MI Isère H1c ITI",
+   "isolation": "ITI",
+   "liaison": "plancher_bas",
+   "ref": "ITI 1.1.16 soubassement et mur tout matériau",
+   "conditions": "dallage isolé en sous-face, -20<=z<20, Ri>=1,4",
+   "psi": 0.23
+  },
+  {
+   "projet": "MI Isère H1c ITI",
+   "isolation": "ITI",
+   "liaison": "plancher_haut_facade",
+   "ref": "ITI 3.1.10",
+   "conditions": "15<=em<=20, 20<=ep<=25, Ri toit>=3,2, Ri mur>=2",
+   "psi": 0.04
+  },
+  {
+   "projet": "MI Isère H1c ITI",
+   "isolation": "ITI",
+   "liaison": "plancher_haut_pignon",
+   "ref": "ITI 3.1.12",
+   "conditions": "idem",
+   "psi": 0.07
+  },
+  {
+   "projet": "MI Isère H1c ITI",
+   "isolation": "ITI",
+   "liaison": "angle_sortant",
+   "ref": "ITI 4.1.1",
+   "conditions": "Ri>=2",
+   "psi": 0.02
+  },
+  {
+   "projet": "MI Isère H1c ITI",
+   "isolation": "ITI",
+   "liaison": "angle_rentrant",
+   "ref": "ITI 4.2.2",
+   "conditions": "1,5<Ri<3,5, em 15-30",
+   "psi": 0.12
+  },
+  {
+   "projet": "MI Isère H1c ITI",
+   "isolation": "ITI",
+   "liaison": "appui",
+   "ref": "ITI 5.1.1 appui déporté, compl. isol. ei=2 cm",
+   "psi": 0.13
+  },
+  {
+   "projet": "MI Isère H1c ITI",
+   "isolation": "ITI",
+   "liaison": "linteau",
+   "ref": "ITI 5.2.1",
+   "psi": 0.0
+  },
+  {
+   "projet": "MI Isère H1c ITI",
+   "isolation": "ITI",
+   "liaison": "tableau",
+   "ref": "ITI 5.3.1",
+   "psi": 0.0
+  },
+  {
+   "projet": "MI Isère H1c ITI",
+   "isolation": "ITI",
+   "liaison": "seuil",
+   "ref": "DC 3.2 terre-plein sans remontée d'isolant",
+   "psi": 0.16
+  },
+  {
+   "projet": "MI Isère B ITI",
+   "isolation": "ITI",
+   "liaison": "plancher_bas",
+   "ref": "ITI 1.1.03",
+   "conditions": "isolé sous chape, z<-70, 1,4<=Rsc<2",
+   "psi": 0.08
+  },
+  {
+   "projet": "MI Isère B ITI",
+   "isolation": "ITI",
+   "liaison": "plancher_intermediaire",
+   "ref": "ITI 2.1.14bis entrevous PS + planelle",
+   "conditions": "20<=em<=25, Rp=0,07, ep 15",
+   "psi": 0.35
+  },
+  {
+   "projet": "MI Isère B ITI",
+   "isolation": "ITR",
+   "liaison": "plancher_haut",
+   "ref": "ITR 3.1.04 entrevous + isolant en about",
+   "conditions": "25<=em<30, ep 20",
+   "psi": 0.3
+  },
+  {
+   "projet": "MI Isère B ITI",
+   "isolation": "ITI",
+   "liaison": "angle_sortant",
+   "ref": "ITI 4.1.1",
+   "psi": 0.02
+  },
+  {
+   "projet": "MI Isère B ITI",
+   "isolation": "ITI",
+   "liaison": "angle_rentrant",
+   "ref": "ITI 4.2.2",
+   "psi": 0.12
+  },
+  {
+   "projet": "Domène A180",
+   "isolation": "ITI",
+   "liaison": "plancher_bas",
+   "psi": 0.08
+  },
+  {
+   "projet": "Domène A180",
+   "isolation": "ITI",
+   "liaison": "plancher_leger",
+   "psi": 0.14
+  },
+  {
+   "projet": "Domène A180",
+   "isolation": "ITI",
+   "liaison": "appui",
+   "psi": -0.11
+  },
+  {
+   "projet": "Domène A180",
+   "isolation": "ITI",
+   "liaison": "angle_rentrant",
+   "psi": 0.08
+  },
+  {
+   "projet": "Domène A180",
+   "isolation": "ITI",
+   "liaison": "refend",
+   "psi": 0.12
+  },
+  {
+   "projet": "MI IdF ITE",
+   "isolation": "ITE",
+   "liaison": "plancher_bas",
+   "psi": 0.31
+  },
+  {
+   "projet": "MI IdF ITE",
+   "isolation": "ITE",
+   "liaison": "plancher_intermediaire",
+   "psi": 0.09
+  },
+  {
+   "projet": "MI IdF ITE",
+   "isolation": "ITE",
+   "liaison": "plancher_haut",
+   "psi": 0.05
+  },
+  {
+   "projet": "MI IdF ITE",
+   "isolation": "ITE",
+   "liaison": "angle_sortant",
+   "psi": 0.15
+  },
+  {
+   "projet": "MI IdF ITE",
+   "isolation": "ITE",
+   "liaison": "angle_rentrant",
+   "psi": 0.03
+  },
+  {
+   "projet": "MI IdF ITE",
+   "isolation": "ITE",
+   "liaison": "refend",
+   "psi": 0.04
+  },
+  {
+   "projet": "MI ITI C",
+   "isolation": "ITI",
+   "liaison": "appui",
+   "psi": 0.07
+  },
+  {
+   "projet": "MI ITI C",
+   "isolation": "ITI",
+   "liaison": "linteau",
+   "psi": 0.0
+  },
+  {
+   "projet": "MI ITI C",
+   "isolation": "ITI",
+   "liaison": "tableau",
+   "psi": 0.0
+  }
+ ],
+ "compositions": {
+  "mur_ext": [
+   {
+    "projet": "MI ITI C",
+    "iti": true,
+    "couches": "Porotherm R20Th+ 20 (0,138) + XTherm Ultra 32 Mur SE 10 (0,032) + Rockmur kraft 16 (0,035) + BA13"
+   },
+   {
+    "projet": "MI Isère B ITI",
+    "iti": true,
+    "couches": "Porotherm R20Th+ 20 + XTherm Ultra 32 Mur 10 + 10 (0,032) + BA13"
+   },
+   {
+    "projet": "Domène A180",
+    "iti": true,
+    "couches": "Enduit 2 + Gélis 30 (0,150) + GR32 roulé kraft 18 (0,032) + BA13"
+   },
+   {
+    "projet": "MI Isère H1c ITI",
+    "iti": true,
+    "couches": "Enduit 2 + parpaing 20 (1,053) + GR32 kraft 14 (0,032) + BA13"
+   },
+   {
+    "projet": "MI IdF ITE",
+    "iti": false,
+    "couches": "Laine de roche 25 (0,041) + bois léger 1 (0,15) + brique Sturm Isopor 37 (0,138)"
+   }
+  ],
+  "mur_lnc": [
+   {
+    "projet": "MI Isère B ITI",
+    "couches": "Enduit 2 + parpaing 20 + XTherm Ultra 32 Mur 10 + BA13"
+   }
+  ],
+  "cloison": [
+   "Plâtre 1 + laine de roche 4 (0,041) + plâtre 1",
+   "BA13 + GR32 kraft 12 + BA13 (cloison isolée)",
+   "BA13 + lame d'air 4,8 + BA13",
+   "BA13 + lame d'air 1,5 (0,094) + BA13"
+  ],
+  "plancher_bas": [
+   "TMS 12 (0,022) + béton 20",
+   "béton 20 + PU 20 (0,03)",
+   "hourdis 16 béton (1,231) + Knauf Therm TH38 SE R4F 14 (0,036) + TMS 12 + mortier 5",
+   "hourdis PPB ISO5 4 25 (0,164) + TMS 6,8 + TMS 4 + béton 5",
+   "XTherm Sol Th30-70 7 (0,031) + béton 15 + TMS 4 + béton 4"
+  ],
+  "plancher_intermediaire": [
+   "hourdis PPB ISO5 4 25 (0,164) sans isolant",
+   "BA13 + hourdis 12 béton (1,091) + béton 4",
+   "hourdis 20 béton (1,333) + TMS 15 + mortier 5"
+  ],
+  "toiture": [
+   "Efigreen Duo+ 120 + 100 mm (0,022) + béton 20 (terrasse)",
+   "Efigreen Duo+ 100 + 100 mm + béton 20 + plâtre 1 (terrasse)",
+   "béton 20 + plâtre 1 + GR32 kraft 3x12 (sous combles)",
+   "laine de verre 45 (0,041) + BA13 (combles perdus)",
+   "laine de roche 45 (0,035) + plâtre 1",
+   "laine de verre 30 (0,030) + plâtre 1"
+  ],
+  "origine_produits": {
+   "Efigreen Duo+": "Soprema (Edibatec)",
+   "GR32 revêtu kraft / XTherm Sol Th30-61": "Knauf (Edibatec)",
+   "Porotherm R20Th+": "Wienerberger (Edibatec)"
+  }
+ },
+ "menuiseries_projets": [
+  [
+   "MI ITI C",
+   "fenêtre PVC",
+   1.4,
+   0.6,
+   "0,3/0,1",
+   "protection Uw 1,3 Sw 0,15"
+  ],
+  [
+   "MI ITI C",
+   "porte garage",
+   2.5,
+   null,
+   "0",
+   ""
+  ],
+  [
+   "MI IdF ITE",
+   "fenêtre PVC",
+   1.35,
+   0.6,
+   "0,37/0,23",
+   ""
+  ],
+  [
+   "MI IdF ITE",
+   "porte bois pleine",
+   1.0,
+   null,
+   "0/0,04",
+   ""
+  ],
+  [
+   "Domène A180",
+   "fenêtre DV",
+   1.35,
+   0.6,
+   "0,37/0,03",
+   "protection Sw 0,12"
+  ],
+  [
+   "Domène A180",
+   "porte très isolante",
+   0.8,
+   null,
+   "0,03",
+   ""
+  ],
+  [
+   "MI Isère B ITI",
+   "fenêtre alu",
+   1.35,
+   null,
+   "0/0,435",
+   ""
+  ],
+  [
+   "MI Isère B ITI",
+   "porte-fenêtre alu",
+   1.35,
+   0.7,
+   "0,47/0,08",
+   ""
+  ],
+  [
+   "MI Isère H1c ITI",
+   "fenêtre DV",
+   1.35,
+   0.6,
+   "0,37/0,03",
+   "protection Uw 1,15 Sw 0,03"
+  ],
+  [
+   "MI Isère H1c ITI",
+   "porte d'entrée",
+   1.3,
+   null,
+   "0,12 (été 0,22)",
+   ""
+  ]
  ]
 }

@@ -45,7 +45,8 @@ def ic_energie(conso: dict) -> dict:
 def quantites(plan: dict, entrees, systeme: str, nb_logements: int = 1, dossier: dict | None = None) -> list[dict]:
     """Quantités par élément (valeurs tracées). ``entrees`` : Entrees du modèle énergétique ; ``dossier`` : notice lue."""
     dossier = dossier or {}
-    terrasse = any("terrasse" in p["designation"].lower() for p in dossier.get("parois", []))
+    terrasse = any("terrasse" in p["designation"].lower() for p in dossier.get("parois", [])) or \
+        "terrasse" in str((dossier.get("infos", {}).get("type_toiture") or {}).get("valeur", "")).lower()
     emetteurs = (dossier.get("chauffage", {}).get("emetteurs") or {}).get("valeur", "") or ""
     vmc_df = (dossier.get("ventilation", {}).get("type") or {}).get("valeur") == "double flux"
     ecs_type = (dossier.get("ecs", {}).get("type") or {}).get("valeur", "") or ""
@@ -73,7 +74,8 @@ def quantites(plan: dict, entrees, systeme: str, nb_logements: int = 1, dossier:
     if len(niv) > 1:
         ajout("__plancher__", sum(s_int[1:]), "déduit", "surfaces intérieures des niveaux supérieurs")
     if terrasse:
-        src_t = next(p["Up"]["source"] for p in dossier["parois"] if "terrasse" in p["designation"].lower() and p.get("Up"))
+        src_t = next((p["Up"]["source"] for p in dossier.get("parois", []) if "terrasse" in p["designation"].lower() and p.get("Up")),
+                     (dossier.get("infos", {}).get("type_toiture") or {}).get("source", "dossier"))
         for ident in ("dalle_beton_toiture", "isolant_toiture_terrasse", "etancheite_toiture"):
             ajout(ident, entrees.surfaces["toiture"], "déduit", f"toiture-terrasse lue ({src_t}) x surface du plancher haut")
     else:

@@ -135,6 +135,11 @@ def appliquer_dossier(e: Entrees, hyp: dict, plan: dict, dossier: dict, choix: d
         if cle and choix.get(cle[0]) is None:
             e.U[cle[1]] = p["Up"]["valeur"]
             hyp[cle[0]] = {**p["Up"], "note": f"{p['ref']} {p['designation']} (Up global de la notice)"}
+    # ---- surfaces de parois relevées à la main (métré) : {"murs"|"toiture"|"plancher_bas": valeur tracée}
+    for k, v in (dossier.get("surfaces_parois") or {}).items():
+        if k in e.surfaces and v and v.get("valeur"):
+            e.surfaces[k] = v["valeur"]
+            hyp[f"surface_{k}"] = v
     # ---- surfaces de parois écrites (RSET) : plus fiables que celles du plan (HSP supposée) ; portes comptées avec les murs
     surf = {}
     for p in dossier.get("parois", []):

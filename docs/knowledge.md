@@ -44,7 +44,7 @@ OPEE (data.gouv.fr, RSEE ouverts), XSD RSEE (site RT-RE-Bâtiment), webservice I
 
 ## 6 bis. ITI sur maçonnerie + dalles pleines béton (bibliothèque Pléiades, 12/2026)
 Extrait de la bibliothèque Pléiades (valeurs tabulées Th-Bât) : `data/catalogues/bibliotheque_psi_pleiades.json`.
-Plancher intermédiaire ITI 2.1.13 (planelle + isolant sous chape) ψ 0,59 = seule entrée tabulée ≤ 0,60 (Ψ9) ; balcon 2.2.6 = 0,60 ;
+Plancher intermédiaire ITI 2.1.13 (planelle + isolant sous chape) ψ 0,59 = seule entrée tabulée ≤ 0,60 (Ψ9) en maçonnerie courante (2.1.21 à 0,50 et 2.1.26 à 0,32 = maçonnerie isolante seulement) ; balcon 2.2.6 = 0,60 ;
 plancher bas 1.1.03 (isolant sous chape) 0,08 ou 1.1.16 = 0,16 ; toiture-terrasse béton 3.1.03 = 0,77 → ratio ψ ≈ 0,39 > 0,33.
 Règle : en ITI avec toiture-terrasse béton, rupteur sous avis technique en tête de voile indispensable (ratio ≈ 0,27 avec ψ 0,30).
 Ne pas utiliser 2.1.23bis (entrevous PSE) ni 3.1.09 (plancher léger) sur des dalles pleines. Cas complet : `notes_terrain.json` › `solutions_ponts_thermiques`.

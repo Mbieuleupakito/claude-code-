@@ -387,7 +387,7 @@
      "liaison": "plancher intermédiaire / mur",
      "ref": "ITI 2.1.13 (planelle Rp 0,07 + isolant sous chape Rsc ≥ 1)",
      "psi": 0.59,
-     "note": "seule entrée tabulée ≤ 0,60 (Ψ9) ; 2.1.06 = 0,67 et 2.1.07 = 0,62 non conformes"
+     "note": "seule entrée tabulée ≤ 0,60 (Ψ9) pour mur en maçonnerie courante ; 2.1.06 = 0,67 et 2.1.07 = 0,62 non conformes ; 2.1.21 (0,50) et 2.1.26 (0,32) réservées à la maçonnerie isolante a/b"
     },
     {
      "liaison": "balcon / plancher intermédiaire",
@@ -414,12 +414,12 @@
     },
     {
      "liaison": "refend / mur",
-     "ref": "ITI 4.3.14 avec retour d'isolant (CCTP)",
+     "ref": "refend avec retour d'isolant (CCTP) — hors extrait fourni, code à vérifier dans Pléiades",
      "psi": 0.06
     },
     {
      "liaison": "appui / menuiserie au nu intérieur",
-     "ref": "défaut Th-Bât 3.5",
+     "ref": "valeur Th-Bât usuelle — hors extrait fourni, à vérifier dans Pléiades",
      "psi": 0.07
     }
    ],

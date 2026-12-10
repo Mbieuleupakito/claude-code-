@@ -377,5 +377,88 @@
    "0,12 (été 0,22)",
    ""
   ]
+ ],
+ "solutions_ponts_thermiques": [
+  {
+   "projet": "MI R+2 + attique, H1c < 400 m, ITI, Sref 429 m² (étude 12/2026)",
+   "systeme": "murs agglos creux 20 cm (maçonnerie courante) + voiles BA ; dalles pleines béton 20-30 cm ; balcons en console ; toiture-terrasse dalle béton ; dallage sur terre-plein ; plancher chauffant (isolant sous chape)",
+   "choix_bibliotheque_pleiades": [
+    {
+     "liaison": "plancher intermédiaire / mur",
+     "ref": "ITI 2.1.13 (planelle Rp 0,07 + isolant sous chape Rsc ≥ 1)",
+     "psi": 0.59,
+     "note": "seule entrée tabulée ≤ 0,60 (Ψ9) ; 2.1.06 = 0,67 et 2.1.07 = 0,62 non conformes"
+    },
+    {
+     "liaison": "balcon / plancher intermédiaire",
+     "ref": "ITI 2.2.6 (isolant sous chape)",
+     "psi": 0.6,
+     "note": "pile à la limite Ψ9 ; 2.2.5 = 0,67 non conforme"
+    },
+    {
+     "liaison": "plancher bas terre-plein / mur",
+     "ref": "ITI 1.1.03 (dallage isolé sous chape, Rsc 1,4-2)",
+     "psi": 0.08,
+     "note": "si isolant aussi sous dallage : ITI 1.1.16 = 0,16"
+    },
+    {
+     "liaison": "toiture-terrasse béton / mur",
+     "ref": "ITI 3.1.03 (acrotère, mur bas maçonnerie, plancher béton)",
+     "psi": 0.77,
+     "note": "point bloquant de l'ITI"
+    },
+    {
+     "liaison": "angle sortant",
+     "ref": "ITI 4.1.1",
+     "psi": 0.02
+    },
+    {
+     "liaison": "refend / mur",
+     "ref": "ITI 4.3.14 avec retour d'isolant (CCTP)",
+     "psi": 0.06
+    },
+    {
+     "liaison": "appui / menuiserie au nu intérieur",
+     "ref": "défaut Th-Bât 3.5",
+     "psi": 0.07
+    }
+   ],
+   "a_ne_pas_utiliser": [
+    "ITI 2.1.23bis (entrevous PSE, maçonnerie isolante b)",
+    "ITI 3.1.09 (plancher léger)",
+    "ITI 1.1.15 sans rupture isolante justifiée"
+   ],
+   "verification_ratio_psi": {
+    "longueurs_ml": {
+     "plancher_bas": 57.3,
+     "intermediaire": 122.7,
+     "toiture": 101.7,
+     "angles": 81.2,
+     "refends": 60,
+     "menuiseries": 70
+    },
+    "tabule_seul": {
+     "somme_psiL": 165.4,
+     "ratio": 0.386,
+     "verdict": "non conforme (> 0,33)"
+    },
+    "rupteur_toiture_0.30": {
+     "somme_psiL": 117.6,
+     "ratio": 0.274,
+     "verdict": "conforme"
+    },
+    "rupteurs_toiture_et_intermediaires_0.30": {
+     "somme_psiL": 82.0,
+     "ratio": 0.191,
+     "verdict": "conforme, meilleur Bbio"
+    }
+   },
+   "solution_retenue": "rupteur sous avis technique en tête de voile (toiture-terrasse) au minimum, ψ de l'avis technique saisi en « justifié » avec sa référence ; rupteurs de planchers intermédiaires et balcons conseillés (marge Ψ9 et Bbio). Le 0,30 est une estimation (calcul 2D simplifié), pas une valeur opposable.",
+   "regles": [
+    "ITI + dalle pleine béton : rupteurs obligatoires en pratique (Ψ9 et ratio ψ)",
+    "isolant sous chape (plancher chauffant) ouvre les entrées 2.1.13 / 2.2.6 / 1.1.03",
+    "longueurs ici reprises d'un RSET tiers, à remplacer par celles du modèle Pléiades"
+   ]
+  }
  ]
 }

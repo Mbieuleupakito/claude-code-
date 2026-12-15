@@ -1,5 +1,5 @@
 ---
-title: "Checklist avant lancement du calcul RE2020 — Pléiades"
+title: "Checklist avant lancement du calcul RE2020 — Pléiades 6"
 ---
 
 <!-- Source de la checklist imprimable. Rendu : python docs/guides/checklist_render.py -->
@@ -8,117 +8,129 @@ Projet : ______________________________ Variante : ________________ Date : ___ /
 
 Saisi par : ______________________ Vérifié par : ______________________
 
-Cocher chaque case après vérification **dans Pléiades** (pas de mémoire). Une case qui ne peut pas être cochée : corriger avant de lancer. Les numéros d'étape renvoient au guide « Réaliser une étude RE2020 dans Pléiades ».
+Cocher chaque case après vérification **dans Pléiades** (pas de mémoire). Une case qui ne peut pas être cochée : corriger avant de lancer. Les numéros d'étape renvoient au guide « Réaliser une étude RE2020 dans Pléiades » (version Pléiades 6.26).
 
-## 1. Projet et données administratives (étapes 1 et 11.2)
+## 1. Projet et modules (étapes 1-2)
 
-- Nom du projet et nom de la variante renseignés | Fichier › Informations du projet
-- Modules affichés : RE2020 Énergie (+ ACV si demandé), rien d'autre | Informations du projet
-- Département et commune du chantier corrects | RE2020 › Projet
-- Altitude **réelle** du terrain (pas une tranche) | RE2020 › Projet
-- Zone littorale cochée seulement si < 10 km de la mer | RE2020 › Projet
-- N° de PC au format codifié, ou case « en cours » cochée | RE2020 › Projet
-- Référence cadastrale sur 9 caractères (ex. 000 0A 0888) | RE2020 › Projet
-- Date de dépôt du PC renseignée (elle fixe les seuils) | RE2020 › Bâtiment
-- Maître d'ouvrage, bureau d'études, adresse renseignés | RE2020 › Projet
+- Projet enregistré en .plxm sur le poste (pas sur serveur ni cloud) | Fichier › Enregistrer sous
+- Nom du projet et nom de la variante renseignés | Modules
+- Modules : RE2020 Énergie et RE2020 ACV seulement | Modules
 
-## 2. Bibliothèque projet (étape 2)
+## 2. Défauts (étape 3)
 
-- Chaque composition a un U cohérent avec la notice (ordre ext. → int. respecté) | Bibliothèque › Parois
-- Isolant non certifié : λ majoré de 15 % | Bibliothèque › Parois
-- Onglet Données RT/RE rempli pour les parois (origine des données de l'isolant, épaisseur) | Bibliothèque › Parois
-- Mur lourd / cloison légère correctement choisi | Bibliothèque › Parois
-- Menuiseries : Uw, Sw et TL du fabricant ou calculés, été et hiver, avec et sans protection | Bibliothèque › Menuiseries
-- Un Sw ou une TL aberrants n'existent pas (vitrage clair : Sw ≈ 0,40–0,55, TL ≈ 0,5–0,7) | Bibliothèque › Menuiseries
-- Protections solaires (volets, BSO) créées avec leur mode de gestion | Bibliothèque › Menuiseries
-- Portes : entrée, garage, porte vers local non chauffé | Bibliothèque › Menuiseries
-- Ponts thermiques importés (Th-Bât) ; valeurs sous avis technique avec référence au dossier | Bibliothèque › Ponts thermiques
-- ACV : chaque composant a une fiche associée (DED ou FDES) | Bibliothèque › Associations ACV
+- Compositions par défaut = les plus présentes (paroi ext., int., planchers, toiture) | Défaut
+- Contact plancher bas : vide sanitaire ou sol (λ sol = 2) | Défaut › Contacts
+- Contact plancher haut : comble ventilé ou extérieur | Défaut › Contacts
+- Fenêtre et porte par défaut + ψ appui, seuil, linteau, tableau | Défaut › Menuiseries
+- Allège, retrait (ou nu intérieur) et dimensions par défaut = projet | Défaut › Menuiseries
+- Ponts thermiques par défaut cohérents avec ITE / ITI et rupteurs | Défaut › Ponts thermiques
 
-## 3. Données de construction par défaut (étape 3)
+## 3. Bibliothèque (étape 4)
 
-- Compositions par défaut = les plus présentes sur le projet | Généralités › Données de construction
-- Contact du plancher bas : vide sanitaire ou sol (+ conductivité du sol) | Données de construction
-- Contact de la toiture : comble ou extérieur | Données de construction
-- Menuiserie, porte et ponts thermiques par défaut choisis | Données de construction
+- Une composition par paroi réelle (mur ext., mur sur garage, cloison, planchers, toiture) | Bibliothèque › Compositions
+- Couches ext. → int. ; R total cohérent avec la notice | Caractéristiques thermiques
+- Mur lourd / cloison légère bien choisi | Caractéristiques thermiques
+- Données RT/RE : type, nature, système (ITE / ITI), origine de l'isolant | Données RT/RE
+- Isolant non certifié : λ majoré de 15 % | Composition
+- Onglet ACV de chaque composition rempli (fiche INIES par couche, éléments supplémentaires) | Composition › ACV
+- Menuiseries : Uw, Tl, Sw hiver et été, sans et avec protection | Fenêtres/Portes › Global
+- Pas de Sw ou Tl aberrant (vitrage clair : Sw ≈ 0,40-0,55, Tl ≈ 0,5-0,7) | Fenêtres/Portes › Global
+- Protection (volet, BSO) et mode d'ouverture choisis | Fenêtres/Portes › Global
+- Type de menuiserie, Ug, sources Ug / Uw, vitrage renseignés | Fenêtres/Portes › Données RT/RE
+- Portes : entrée, garage, vers local non chauffé | Fenêtres/Portes
+- Aucun caractère / \ : < > " * ? dans les noms | Bibliothèque
+- Ponts thermiques importés ; avis techniques référencés | Ponts thermiques linéiques
+- PAC / ballon, émetteurs, caisson, assemblage, PV importés | Chauffage / Ventilations / PV
 
-## 4. Plan et géométrie (étapes 4 à 6)
+## 4. Plan et géométrie (étape 5)
 
-- Fond de plan copié **en local** (pas sur serveur ni cloud) | Plan › Fond de plan
-- Nord réglé d'après le plan de masse | Plan › Environnement › Orientation
+- Niveaux nommés ; hauteur sous dalle = coupe ; sous-sol coché si enterré | Plan › Gestion niveaux
+- DWG en présentation Model, calques utiles seulement | Plan › Importer
+- Nord réglé d'après le plan de masse | Plan › Orientation
 - Échelle vérifiée sur une cote connue | Plan
-- Hauteurs sous dalle de chaque niveau = coupe | Plan › Gestionnaire de niveaux
-- Barre d'état « **Plan analysé** » à **tous** les niveaux | Plan (barre d'état)
-- Aucun point ou segment rouge restant | Plan
-- Murs extérieurs tracés au nu intérieur ; cloisons à l'axe | Plan
-- Étages calés sur le niveau inférieur (pas de décalage en 3D) | 3D
-- Combles : forfaitaires (contact comble) **ou** dessinés en mode Toiture, pas les deux | Plan › Toitures
-- Pans de toiture : contact **extérieur** pour la couverture | Plan › Toitures
-- Fenêtres de toit saisies dans la feuille Toitures | Plan › Toitures
-- Débords de toiture / casquettes saisis | Plan › Casquettes
+- Étages calés sur le RDC | Plan › Ajuster / 3D
+- « **Plan analysé** » à **tous** les niveaux, aucun point rouge | Barre d'état
 
-## 5. Parois, menuiseries, pièces (étapes 7 à 9)
+## 5. Pièces et parois (étapes 6-7)
 
-- Plan de repérage : chaque paroi a la bonne composition | Plan › Plan de repérage
-- Sens des compositions dissymétriques (mur logement / garage : isolant côté chauffé) | Plan › Sens de la composition
-- Contacts particuliers corrigés (garage sur terre-plein, paroi enterrée, mitoyen) | Plan › Changer le contact
-- Menuiseries en **cotes tableau**, allèges et retraits corrects | Plan › Portes et fenêtres
-- Aucune menuiserie coupée par un point (pas de menuiserie rouge) | Plan / 3D
-- Surface des baies ≥ 1/6 de la Sref (sinon calcul d'autonomie en lumière naturelle) | Contrôle manuel
-- Toutes les pièces nommées avec leur usage | Plan › Usage des pièces
-- Pièces du logement dans la même partie de bâtiment ; garage et combles hors logement | Plan › Parties de bâtiment
-- Masques proches définis et non accolés au bâtiment | Plan › Pièces spéciales
-- Masques lointains saisis si relief > 10° | Généralités › Horizon
+- Pièces du logement dans la partie de bâtiment (type Appartement) ; garage hors | Plan › cube rouge
+- Usage de chaque pièce défini, noms automatiques | Plan › cube jaune › Usages
+- Cuisine ouverte, trémie, vide : statut « séparateur » | Plan › Statut des murs
+- Chaque paroi a la bonne composition (couleurs vérifiées) | Plan › Changement de composition
+- Sens des compositions dissymétriques (mur logement / garage) | Plan › Sens
+- Surfaces des pièces = plans (axe des murs, accroche) | Plan › Axe des murs
+- Contacts particuliers (sol, vide sanitaire, mitoyen, comble) | Plan › Changement de contact
+- Baies en cotes tableau ; allèges, retraits, types relus dans la liste groupée | Plan › Portes et fenêtres
+- Aucune baie coupée par un point (pas de baie rouge) | Plan / 3D
+- Surface des baies ≥ 1/6 de la SHAB | Article 23.2
+- Débords, balcons, brise-soleil saisis | Plan › Masques intégrés
+- Trémies, gaines, hauteur < 1,80 m exclues de la SHAB ; garage pas exclu en double | Plan › Surfaces à exclure
 
-## 6. Ponts thermiques (étape 10)
+## 6. Toitures et ponts thermiques (étape 8)
 
-- Liaisons verticales vérifiées (angles, refends) | Plan › Ponts thermiques
-- Liaisons horizontales vérifiées (plancher bas, intermédiaire, haut) | Plan › Ponts thermiques
-- Pas de pont sur cloison légère, entre deux locaux non chauffés, ni comble perdu / extérieur | Plan › Ponts thermiques
-- Pas de doublon (porte-à-faux, balcons : deux parties seulement) | Plan › Ponts thermiques
-- ψ planchers intermédiaires / murs ≤ 0,60 W/(m·K) | Plan › Ponts thermiques
-- Ratio ψ moyen ≤ 0,33 W/(m²·K) (vérifié au calcul) | Résultats
+- Toiture : terrasse / combles par défaut, ou pans dessinés (contact extérieur) | Feuille Toitures
+- Fenêtres de toit saisies dans la feuille Toitures | Feuille Toitures
+- Hauteurs de dalles cohérentes avec la coupe | Feuille Hauteur dalles
+- Ponts verticaux (angles, refends) puis horizontaux vérifiés | Feuille Ponts thermiques
+- Pas de pont sur cloison légère ni entre deux locaux non chauffés | Feuille Ponts thermiques
+- ψ plancher intermédiaire / mur ≤ 0,60 ; ratio ψ ≤ 0,33 | Feuille Ponts thermiques
 
-## 7. Zonage RE2020 (étape 11)
+## 7. Zonage (étape 9)
 
-- Aucune pièce dans « Pièces non zonées » | RE2020 › arborescence
-- Une zone « maison individuelle », un groupe (sauf partie climatisée) | RE2020 › Zone / Groupe
-- Espaces tampons créés (garage, combles…) avec leur type ; coefficient b calculé | RE2020 › Bâtiment
-- Locaux de sommeil (chambres) définis | Plan › feuille RE2020
-- Locaux à occupation passagère (WC, SdB, entrée) définis | Plan › feuille RE2020
-- Surfaces à exclure (trémies, gaines) ; tampons **pas** exclus une 2e fois | Plan › feuille RE2020
-- Surface de combles < 1,80 m calculée | Plan › feuille RE2020
-- SHAB et volume cohérents avec les plans (écart < 2 %) | RE2020 › Groupe
-- Zone : nombre de logements, caractère traversant | RE2020 › Zone
-- Groupe : Q4Pa-surf = 0,60 m³/(h·m²) (ou valeur mesurée justifiée) | RE2020 › Groupe
-- Groupe : débits de ventilation ≥ débits réglementaires (jamais baissés) | RE2020 › Groupe
-- Groupe : exposition au bruit (BR), climatisé ou non (CE1), inertie | RE2020 › Groupe
+- Toutes les pièces chauffées dans le Groupe ; garage dans l'espace tampon | Feuille RE2020 › Zonage
+- Locaux de sommeil et occupation passagère définis | Feuille RE2020
+- Rien sous « Pièces non zonées » | RE2020 Énergie › arborescence
+- Aucun libellé rouge « sans pièces » (Bâtiment, Zone, Groupe) | RE2020 Énergie
 
-## 8. Systèmes (étape 12 — calcul complet Th-DBC)
+## 8. RE2020 Énergie : Projet, Bâtiment, Zone, Groupe (étape 10)
 
-- Génération (PAC, chaudière…) au niveau Bâtiment, performances fabricant | RE2020 › Bâtiment
-- Émetteur de chauffage au niveau Groupe, **relié** à la génération | RE2020 › Groupe
-- Émetteur d'ECS au niveau Groupe, relié à la génération ; ballon et emplacement | RE2020 › Groupe
-- Réseaux de distribution renseignés (longueurs, isolation, volume chauffé ou non) | RE2020 › Groupe
-- Ventilation : assemblage (entrées d'air + bouches) au Groupe, caisson à la Zone | RE2020 › Groupe / Zone
-- Aucune bouche en double entre deux assemblages | RE2020 › Groupe
-- Refroidissement saisi seulement si le groupe est climatisé | RE2020 › Groupe
-- Photovoltaïque, éclairage, auxiliaires le cas échéant | RE2020 › Bâtiment
-- (Dépôt de PC sans systèmes : mode « Th-DB systèmes fictifs ») | Calcul
+- Département (zone climatique), littoral, altitude réelle | Projet
+- Adresse via la base nationale : code postal, INSEE, id BAN | Projet › Opération
+- Référence cadastrale (ou parcelle non cadastrée) | Projet › Opération
+- Maître d'ouvrage, maître d'œuvre, BET thermique remplis | Projet › Données administratives
+- RSEnv : avancement, type de sol, zone sismique | Projet › Données RSEnv
+- BR, usage maison individuelle, construction neuve, nb de niveaux | Bâtiment
+- Emprise au sol et durée de construction ≠ 0 | Bâtiment › Fiche RSEE › Données générales
+- Structure : porteuse, matériaux, fondation, plancher, toiture | Bâtiment › Fiche RSEE › Structure
+- Finitions : aucune liste sur « Autre » sans raison ; isolants = compositions | Bâtiment › Fiche RSEE › Finitions
+- Articles manuels lus et passés « Conforme » (aucun « Non conforme ») | Bâtiment › Articles
+- 1 logement ; usage maison individuelle ; occupants ; dérogation Ic décochée | Zone
+- Mode de production de chauffage : **Chauffage individuel** | Zone
+- Débit d'air en occupation par la calculette (jamais baissé) | Groupe
+- Q4Pa-surf ≤ 0,60 (à mesurer en fin de chantier) | Groupe
+- Climatisation cochée seulement si climatisé | Groupe
+- Inertie et géométrie automatiques ; SHAB = plans (écart < 2 %) | Groupe
+- Espace tampon : type de local (garage…), b calculé | Espace tampon
 
-## 9. Juste avant de cliquer (étape 14)
+## 9. Systèmes (étape 11)
 
-- Vue 3D relue niveau par niveau (toiture masquée) | 3D
+- Génération : PAC / chaudière, appoint, ballon ECS (case cochée), emplacement | Génération
+- Caisson de ventilation à la Zone, emplacement | Zone › caisson
+- Émetteur de chauffage relié à la génération ; θ départ selon l'émetteur réel | Groupe › Émetteur
+- Émetteur ECS relié à la génération ; appareils sanitaires ; distribution | Groupe › Émetteur ECS
+- Assemblage : bon type, débits contrôlés, caisson relié, réseau | Groupe › Assemblage
+- Aucune bouche en double entre deux assemblages | Groupe
+- PV saisi si présent, sinon désactivé | Projet › Système photovoltaïque
+
+## 10. ACV (étape 12)
+
+- Associations ACV : chaque composant a une fiche (FDES de préférence) | Bibliothèque › Associations ACV
+- Lots hors thermique complétés (fondations, réseaux, lot 13 PV…) | RE2020 ACV
+
+## 11. Juste avant de cliquer (étapes 13-14)
+
+- 3D relue niveau par niveau (masques, combles, avertissements) | 3D
 - Projet enregistré | Fichier › Enregistrer
-- Mode de calcul choisi (Th-DBC = complet ; Th-DB systèmes fictifs = PC) | Calcul
-- « Modèle simplifié de pont thermique » **décoché** pour le calcul final | Calcul › Options
-- Nom de la variante + commentaire de ce qui a changé | Calcul
-- Dernière version du moteur | Calcul
+- Mode **Th-DBC** (ou Th-DB systèmes fictifs pour un PC sans systèmes) | Calcul › RE Energie
+- Options de sensibilité : Non | Calcul › RE Energie
+- Modèle simplifié de pont thermique **décoché** ; « grouper parois identiques » coché | Calcul › Options
+- Version moteur la plus récente (2026.E1.0.0 ou ultérieure) | Calcul › RE Energie
+- Nom de variante + commentaire de ce qui a changé | Calcul
 
-## 10. Après le calcul
+## 12. Après le calcul
 
-- Aucun message **rouge** (erreur) | Messages de contrôle
+- Aucun message **rouge** | Messages de contrôle
 - Chaque message **orange** lu et justifié | Messages de contrôle
-- Pas de message **bleu** (sinon pas de RSET) | Messages de contrôle
-- Bbio, Cep, Cep,nr, DH, Ic énergie comparés aux maximums ; articles vérifiés | Résultats › Synthèse
-- RSET généré et archivé avec la variante | Résultats
+- Pas de message **bleu** (sinon RSET incomplet) | Messages de contrôle
+- Bbio, Cep, Cep,nr, DH, Ic énergie comparés aux maximums | Résultats
+- RSET / RSEE générés et archivés avec la variante | Résultats

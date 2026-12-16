@@ -609,6 +609,9 @@ d'étanchéité, résistance thermique hors volume chauffé, **part des conduits
 > **Piège :** une même bouche dans deux assemblages fait échouer le calcul ; ne jamais baisser les débits sous
 > les débits réglementaires.
 
+> **Raccourci :** en maison individuelle, l'assemblage, les bouches, les entrées d'air et le caisson peuvent être
+> créés en une fois par l'outil du fabricant (Aldes, Atlantic, Duco) : voir **Annexe C**.
+
 ## 11.6 Photovoltaïque
 
 Si le projet en a : **Système photovoltaïque** (niveau Projet) avec modules, onduleur, surface, orientation et
@@ -690,4 +693,142 @@ Une variante peut être rouverte avec le Modeleur depuis Résultats (clic droit 
   portes et fenêtres, pièces, feuille RE2020, surfaces à exclure), RE2020 Énergie (projet, groupe, lancement des
   calculs), FAQ import DWG.
 - Mallette « Découvrir Pléiades » et tutoriels vidéo Izuba (méthode de saisie).
+- Documentation Izuba : Assemblage de ventilation (boutons Aldes, Atlantic, Duco, VMI), Ventilation mécanique,
+  FAQ « L'outil Aldes ou Atlantic affiche une erreur ».
 - Textes : arrêté du 4 août 2021 (exigences RE2020), méthode Th-BCE 2020, règles Th-Bât.
+
+# Annexe C — Méthode rapide : ventilation par les outils fabricants
+
+**But :** au lieu de créer à la main les bouches, les entrées d'air, l'assemblage et le caisson, on lance depuis
+Pléiades l'outil de sélection du fabricant. Il calcule les débits selon son **avis technique**, choisit le caisson
+et renvoie tout dans le projet. Environ 5 minutes au lieu de 20 à 30.
+
+**Quand l'utiliser :** maison individuelle (zone à usage d'habitation) en VMC **simple flux hygroréglable**
+(Hygro A ou B), quand le fabricant est connu (notice, CCTP) ou qu'on cherche une solution type. Le produit
+retenu doit être celui qui sera posé : on saisit **son** avis technique, pas un autre.
+
+## C.1 Les boutons fabricants
+
+Ils sont dans **RE2020 Énergie › Zone › Groupe › Assemblage de ventilations**, à droite du champ **Nombre**.
+
+| Bouton | Outil | Usage |
+|---|---|---|
+| Carré bleu | **Aldes — Selector poWair** | Habitat uniquement ; bouches, entrées d'air et caisson |
+| Rond multicolore | **Atlantic** | Bouches, entrées d'air et caisson selon les avis techniques Atlantic |
+| Vert | **Duco Logic** | Simple flux **Hygro B** en maison individuelle uniquement |
+| VMI (selon version) | Outil VMI | MI simple flux Hygro A/B (DTU 68.3, Uniclima) ; rapport PDF |
+
+![Figure 52 — assemblage de ventilations : les boutons fabricants à droite de « Nombre » (ventilation encore vide)](img/v6_vent_boutons.png){width=11cm}
+
+Sur la **ventilation mécanique** (niveau Zone), d'autres boutons (Atlantic, France Air, Aldes) dimensionnent
+**le caisson seul** d'après des bouches déjà saisies. En maison individuelle, partir de **l'assemblage** pour
+récupérer l'avis technique complet.
+
+## C.2 Préparer avant de cliquer (sinon l'outil part sur de fausses données)
+
+L'outil lit la **description du logement** dans le projet. Elle doit être juste **avant** de l'ouvrir.
+
+1. **Zonage précis (étapes 6 et 9)** : une seule partie de bâtiment de type Appartement/logement ; chaque pièce
+   avec le bon **usage** (cuisine, séjour, chambre, salle de bains, salle d'eau, WC, cellier) ; garage hors
+   logement. Un WC oublié ou une salle d'eau nommée « Rangement » change les débits.
+2. **Groupe › Calculette des débits** (étape 10.4) renseignée : c'est elle qui donne le **type de logement**
+   (T1 à T7 = nombre de pièces principales) et les nombres de **bains, WC, bain + WC, salles d'eau / celliers**.
+3. **Compter soi-même sur le plan** et noter : type (Tn), nombre de salles de bains, de WC séparés, de
+   salles de bains avec WC, de salles d'eau et celliers ventilés. On comparera avec ce que l'outil affiche.
+4. Connaître si possible l'**emplacement du caisson** (combles, garage = espace tampon, volume chauffé) et les
+   **longueurs de gaines** approximatives.
+
+## C.3 Pas à pas avec Aldes (Selector poWair)
+
+1. Sélectionner **Assemblage de ventilations 1**, cliquer le **carré bleu Aldes**.
+2. Si l'assemblage est déjà lié à un caisson, Pléiades prévient : *« L'assemblage est déjà lié à une ventilation
+   mécanique. Celle-ci sera également remplacée. »* → **OK** (l'ancien caisson sera remplacé).
+
+![Figure 53 — confirmation de remplacement de la ventilation existante](img/v6_vent_confirm.png){width=11cm}
+
+3. **Selector poWair** s'ouvre : vérifier le fil d'Ariane **Métier : Habitat individuel** › **Système** (ex.
+   **Simple flux, BDH Hygro B**) › **Données de base**. Revenir en arrière si le système n'est pas le bon.
+4. **Description du logement** : contrôler **Type** (ex. T6), **Bain**, **WC**, **BainWC**, **Sde / Cellier**
+   par rapport au comptage du C.2. Corriger ici si besoin, **et** corriger ensuite le zonage dans Pléiades.
+5. **Formulaire de calcul de pertes de charge** : une ligne par pièce de service (cuisine, bain, WC, salle
+   d'eau / cellier) avec type de conduit, **longueur** et **nombre de coudes**. Les valeurs par défaut (flexible
+   renforcé, 3 m, 0 coude) sont optimistes : mettre les longueurs réelles si on les connaît. Garder **Taux de
+   fuite 12 %** (valeur par défaut) sauf mesure.
+6. **Valider les débits** : l'écran **Débits et pressions** affiche débits minimum, intermédiaire, maximum, le
+   **débit conso min** (ici 140 m³/h) et la somme des débits des branches. Flèche **>** pour continuer.
+
+![Figure 54 — Selector poWair : description du logement et pertes de charge par pièce](img/v6_vent_aldes1.png){width=16cm}
+
+![Figure 55 — Selector poWair : débits et pressions (tous non fuités)](img/v6_vent_aldes2.png){width=16cm}
+
+7. **Résultats** : caissons compatibles triés **sur la consommation** (W-ThC). Prendre le moins consommateur
+   **dont la courbe passe au-dessus du point de fonctionnement** (point rouge au débit max), puis
+   **Valider ce ventilateur**.
+
+![Figure 56 — résultats : courbe débit-pression du caisson et points de fonctionnement](img/v6_vent_aldes3.png){width=16cm}
+
+8. Retour dans Pléiades : un **nouveau type d'assemblage** (ex. « Assemblage de ventilations 3 ») est affecté,
+   le **caisson** apparaît au niveau **Zone** (ex. EasyHOME Hygro Compact Premium HP+) et il est lié dans
+   **Ventilation mécanique**. Débits repris en base / en pointe et modules d'entrées d'air remplis.
+
+![Figure 57 — après import : caisson créé dans la Zone et lié à l'assemblage](img/v6_vent_resultat.png){width=16cm}
+
+## C.4 Contrôles après import (obligatoires)
+
+Izuba le rappelle : les DLL des fabricants ont parfois de petits bugs, **toujours vérifier** le résultat.
+
+1. **Assemblage** : débits **reprise en base / en pointe** et **modules** cohérents avec l'écran Débits de l'outil
+   (ici 140 / 140 m³/h et 145).
+2. **Caisson (niveau Zone)** : **Emplacement** — « Hors espace tampon » par défaut ; choisir l'espace tampon
+   (garage) si le caisson y est ; **Nombre = 1**.
+
+![Figure 58 — caisson importé : emplacement et nombre à vérifier](img/v6_vent_caisson.png){width=11cm}
+
+3. **Réseau** (dans l'assemblage, l'outil n'y touche pas) : **classe d'étanchéité** « Défaut » sauf mesure
+   sur site (A, B, C) ; **résistance thermique hors volume chauffé** (0,6 m²·K/W par défaut, à adapter à la gaine
+   isolée prévue) ; **part des conduits dans le volume chauffé** (25 % par défaut : plutôt 0 à 10 % si caisson et
+   gaines en combles perdus).
+4. **Un seul caisson** dans la zone et **un seul assemblage** par groupe : supprimer les anciens s'ils restent
+   dans l'arborescence (sinon bouches en double = échec du calcul).
+5. Garder une **capture ou le PDF de l'écran Résultats** de l'outil (référence du caisson, débits) dans le dossier
+   de l'étude : c'est le justificatif de la saisie.
+
+## C.5 Quand l'outil refuse : configuration hors avis technique
+
+Chaque outil ne connaît que les configurations de **son avis technique**. Exemple : maison **F6 avec 1 salle de
+bains, 3 WC et 2 salles d'eau** → Duco Logic affiche *« Configuration de logement inconnue — Analyse
+impossible »* ; Atlantic affiche *« Certaines configurations de logement sont incorrectes »*.
+
+![Figure 59 — Duco Logic : choix du système (simple flux Hygro A ou B ; double flux pas encore disponible)](img/v6_vent_duco1.png){width=16cm}
+
+![Figure 60 — Duco Logic : configuration refusée, l'analyse est impossible](img/v6_vent_duco2.png){width=16cm}
+
+Que faire, dans l'ordre :
+
+1. **Revérifier le comptage** (C.2) : une erreur de zonage est la cause la plus fréquente.
+2. Essayer **un autre fabricant** dont l'avis technique couvre la configuration (ici Aldes l'accepte).
+3. Sinon, **saisie manuelle** (étape 11.5) avec les valeurs de l'avis technique du produit prescrit.
+4. L'outil Atlantic peut rester bloqué sur une configuration refusée : choisir une configuration valide ou le
+   fermer par le **Gestionnaire des tâches**.
+
+## C.6 Si l'outil ne s'ouvre pas ou affiche une erreur
+
+1. Fermer Pléiades.
+2. Supprimer les dossiers **C:\\ProgramData\\DLLAldes**, **DLLAtlantic2018** et **DLLAtlantic3012** (ils sont
+   recréés au prochain lancement).
+3. Si l'erreur persiste : Windows **Heure et langue › Langue et région**, format régional **français** ; dans
+   Panneau de configuration › Région › Administration › Modifier les paramètres régionaux, la case **« Bêta :
+   utiliser Unicode UTF-8 »** doit être **décochée**.
+
+## C.7 Récapitulatif express
+
+- ☐ Zonage juste : usages des pièces, garage hors logement
+- ☐ Groupe › Calculette des débits : type de logement et sanitaires
+- ☐ Comptage Tn / bains / WC / salles d'eau fait sur le plan
+- ☐ Bon fabricant (celui prescrit) et bon système (Hygro A / B)
+- ☐ Description du logement vérifiée dans l'outil
+- ☐ Longueurs de gaines réalistes, taux de fuite 12 %
+- ☐ Caisson : courbe au-dessus du point de fonctionnement, le moins consommateur
+- ☐ Après import : débits, emplacement du caisson, réseau (étanchéité, R, % en volume chauffé)
+- ☐ Un seul caisson, un seul assemblage ; anciens supprimés
+- ☐ Capture des résultats de l'outil gardée dans le dossier
